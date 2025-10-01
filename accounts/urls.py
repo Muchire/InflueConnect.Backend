@@ -1,6 +1,6 @@
 from django.urls import path , include
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-from .views import RegisterView
+from .views import RegisterView, UserView
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
@@ -8,5 +8,6 @@ urlpatterns = [
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/influencers/', include('influencers.urls')),
     path('api/', include('brands.urls')),
+    path('user/', UserView.as_view(), name='user'),
 
 ]
